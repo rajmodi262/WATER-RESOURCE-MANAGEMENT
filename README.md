@@ -22,6 +22,69 @@ php -S localhost:8000
 
 Set the database password in the environment variable `WATER_DB_PASSWORD` first.
 
+## Data model
+
+Rebuilt from the queries in the code, because the original database file is missing. The main tables:
+
+```mermaid
+erDiagram
+  river ||--o{ dam : has
+  river ||--o{ tributary : has
+  river ||--o{ cleaning_project : needs
+  river ||--o{ disaster : floods
+  city ||--o{ dam : near
+  city ||--o{ weather_station : hosts
+  state ||--o{ city : contains
+  disaster ||--o{ disaster_history : records
+  river {
+    text River_Name
+    text Length
+    text Source_Location
+    text End_Location
+  }
+  dam {
+    text Dam_Name
+    text Capacity
+    text Year_Built
+    text River_ID
+    text City_ID
+  }
+  tributary {
+    text Tributary_Name
+    text River_ID
+    text Length
+  }
+  cleaning_project {
+    text Cleaning_Type
+    text River_ID
+    text Budget_Value
+  }
+  disaster {
+    text Disaster_Type
+    text Year
+    text Severity
+    text River_ID
+  }
+  disaster_history {
+    text Date
+    text Damage_Estimate
+    text Disaster_ID
+  }
+  city {
+    text City_Name
+    text Population
+    text State_ID
+  }
+  state {
+    text State_Name
+  }
+  weather_station {
+    text Station_Name
+    text Coordinates
+    text City_ID
+  }
+```
+
 ## Limits
 
 - **The database file is missing.** The map opens without it, but the edit forms do not work.
